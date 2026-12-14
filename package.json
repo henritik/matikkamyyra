@@ -1,7 +1,7 @@
 {
-  "name": "matikkamyyra-seikkailu",
+  "name": "matikkamyyra",
   "version": "1.0.0",
-  "description": "Lasten matematiikkapeli, jossa myyrä seikkailee Myyrälään ratkaisemalla eläinlaskuja.",
+  "description": "A simple math game for kids",
   "private": true,
   "type": "module",
   "scripts": {
