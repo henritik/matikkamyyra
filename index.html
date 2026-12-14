@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Matikkamyyrä: Seikkailu</title>
+<meta name="description" content="Lasten matematiikkapeli, jossa myyrä seikkailee Myyrälään. Esteet aukeavat oikeilla vastauksilla eläinlaskuihin.">
+<meta name="theme-color" content="#7fd3ff">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/menus.css">
+<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/scenery.css">
+<link rel="stylesheet" href="css/task.css">
+<link rel="stylesheet" href="css/overlays.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body data-t="meadow">
+<noscript><p style="padding:20px;font:18px sans-serif">Matikkamyyrä tarvitsee JavaScriptin toimiakseen.</p></noscript>
+<main id="app">
+<section id="home" class="scr on">
+ <div class="htop"><button class="ib btts" aria-label="Tehtävien ääneen luku päälle tai pois"><svg viewBox="0 0 24 24"><path d="M4 5h16v10H10l-5 4v-4H4z" fill="none" stroke="#5a3a2c" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 10h.01M12 10h.01M16 10h.01" stroke="#5a3a2c" stroke-width="3" stroke-linecap="round"/><path class="off" d="M3 3l18 18" stroke="#d9443a" stroke-width="2.6" stroke-linecap="round"/></svg></button><button class="ib bmus" aria-label="Taustamusiikki päälle tai pois"><svg viewBox="0 0 24 24"><path d="M9 17.5V5.5l10-2v12" stroke="#5a3a2c" stroke-width="2.2" fill="none" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.8" fill="#5a3a2c"/><circle cx="16.5" cy="15.5" r="2.8" fill="#5a3a2c"/><path class="off" d="M3 3l18 18" stroke="#d9443a" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+ <div class="hstrip" aria-hidden="true">
+  <svg class="hhill" viewBox="0 0 400 150" preserveAspectRatio="none"><path style="fill:var(--f2)" d="M0 60Q60 15 130 48T260 42T400 34V150H0z"/><path style="fill:var(--f1)" d="M0 100Q80 64 170 92T330 86T400 78V150H0z"/></svg>
+  <div class="hd" style="left:6%;width:90px;height:100px"><svg viewBox="0 0 90 100"><path d="M22 100V58h46v42z" fill="#fff4e0"/><path d="M38 100V78a7 7 0 0 1 14 0v22z" fill="#8a5a3c"/><circle cx="58" cy="70" r="6" fill="#ffd96b" stroke="#8a5a3c" stroke-width="2"/><path d="M2 60C2 20 88 20 88 60z" fill="#e8453c"/><circle cx="24" cy="44" r="6" fill="#fff"/><circle cx="50" cy="34" r="7" fill="#fff"/><circle cx="72" cy="48" r="5" fill="#fff"/></svg></div>
+  <div class="hd" style="left:44%;width:64px;height:52px"><svg viewBox="0 0 64 52"><path d="M12 52V28M32 52V16M52 52V30" stroke="#3e8e2f" stroke-width="3"/><circle cx="12" cy="28" r="7" fill="none" stroke="#ff6fa8" stroke-width="8" stroke-dasharray="4 2.6"/><circle cx="32" cy="16" r="7" fill="none" stroke="#b48cff" stroke-width="8" stroke-dasharray="4 2.6"/><circle cx="52" cy="30" r="7" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="4 2.6"/><circle cx="12" cy="28" r="4" fill="#ffd23f"/><circle cx="32" cy="16" r="4" fill="#ffd23f"/><circle cx="52" cy="30" r="4" fill="#ffd23f"/></svg></div>
+  <div class="hd sg" style="width:72px;height:92px"><svg viewBox="0 0 72 92"><rect x="32" y="22" width="8" height="70" fill="#8a5a3c"/><path d="M4 12h56l9 12-9 12H4z" fill="#e9b77a" stroke="#8a5a3c" stroke-width="3"/><text x="33" y="29" font-size="11" text-anchor="middle" fill="#5a3a2c" font-family="Fredoka,sans-serif" font-weight="700">Myyrälä</text></svg></div>
+  <div class="gstrip hground"></div>
+  <div class="hmole walk" id="hMole"><svg class="smole" viewBox="0 0 120 110"><path class="beam" d="M104 26 196 0v56z" fill="#fff6a8"/><g class="mb"><ellipse class="ft f1" cx="44" cy="101" rx="13" ry="7" fill="#e88a9a"/><path d="M18 76q-12 2-14-6" stroke="#7b5544" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M12 46q-4 26 8 38h14V44z" fill="#3fa7d6"/><path d="M14 56h18" stroke="#2b86b3" stroke-width="3"/><ellipse cx="60" cy="68" rx="46" ry="33" fill="#7b5544"/><ellipse cx="68" cy="82" rx="28" ry="16" fill="#c49a7e"/><ellipse cx="98" cy="64" rx="13" ry="10" fill="#7b5544"/><path d="M30 46l8 34" stroke="#2b86b3" stroke-width="5" stroke-linecap="round"/><ellipse class="ft f2" cx="80" cy="101" rx="13" ry="7" fill="#ff9fae"/><ellipse cx="111" cy="62" rx="9" ry="7.5" fill="#ff7f96"/><ellipse cx="108" cy="59" rx="3" ry="2" fill="#ffc2cd"/><path d="M104 68l14 4M104 70l11 8" stroke="#4a3128" stroke-width="1.6" stroke-linecap="round"/><g class="eo"><ellipse cx="88" cy="54" rx="4.4" ry="5.4" fill="#2a1a12"/><circle cx="89.6" cy="52" r="1.7" fill="#fff"/></g><path class="ec" d="M83.5 55q4.5-6 9 0" stroke="#2a1a12" stroke-width="3" fill="none" stroke-linecap="round"/><g class="shades"><rect x="79" y="48" width="20" height="12" rx="4" fill="#1b1b2f"/><path d="M80 52H52" stroke="#1b1b2f" stroke-width="2.5"/><path d="M83 51h6" stroke="#7ad7ff" stroke-width="2" stroke-linecap="round"/></g><ellipse cx="84" cy="66" rx="6.5" ry="4" fill="#ff8a8a" opacity=".55"/><path d="M95 75q6 4 11 0" stroke="#2a1a12" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="90" cy="86" rx="10" ry="7" fill="#ff9fae"/><path d="M46 44C46 12 102 12 102 44z" fill="#ffc83d"/><path d="M74 14v30" stroke="#f0a81c" stroke-width="4"/><rect x="40" y="40" width="68" height="9" rx="4.5" fill="#f0a81c"/><circle class="lamp" cx="101" cy="28" r="7.5" fill="#fff6c9" stroke="#e08c00" stroke-width="3.5"/></g></svg></div>
+ </div>
+ <div class="htitle"><h1 class="logo"><span>Matikka</span><span>myyrä</span></h1>
+ <p class="sub">Seikkailu Myyrälään</p></div>
+ <div class="hpanel"><button class="big play" id="bPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg>Pelaa!</button><button class="big alt" id="bAlb">Tarrakirja <b id="albN">0/16</b></button><p class="hst" id="hSt"></p></div>
+</section>
+
+<section id="map" class="scr">
+ <header class="bar"><button class="ib" id="bHome" aria-label="Alkuun"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 3.5l9 8V21h-6v-6H9v6H3z" fill="#5a3a2c"/></svg></button><h2 class="pill">Valitse kenttä</h2><div class="pill tot" id="tot"></div></header>
+ <div class="lvls" id="lvls"></div>
+</section>
+
+<section id="album" class="scr">
+ <header class="bar"><button class="ib" id="bAH" aria-label="Alkuun"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 3.5l9 8V21h-6v-6H9v6H3z" fill="#5a3a2c"/></svg></button><h2 class="pill">Tarrakirja</h2><div class="pill tot" id="albC">0/16</div></header>
+ <div class="alb" id="alb"></div>
+</section>
+
+<section id="game" class="scr">
+ <div class="scene" id="scene" aria-label="Pelikenttä: napauta maisemaa hypätäksesi">
+  <div class="sky"><div class="stz"></div><div class="cl c1"></div><div class="cl c2"></div><div class="cl c3"></div></div>
+  <button class="orb" id="orb" aria-label="Aurinko"><svg viewBox="0 0 100 100"><g class="sunf"><g class="rays"><path d="M50 2v14M50 84v14M2 50h14M84 50h14M16 16l10 10M74 74l10 10M84 16 74 26M26 74 16 84" stroke="#ffd23f" stroke-width="6" stroke-linecap="round"/></g><circle cx="50" cy="50" r="28" fill="#ffd23f"/><g class="mc"><circle cx="41" cy="46" r="3.5" fill="#5a3a2c"/><circle cx="59" cy="46" r="3.5" fill="#5a3a2c"/></g><g class="shd"><rect x="32" y="40" width="16" height="11" rx="4" fill="#1b1b2f"/><rect x="52" y="40" width="16" height="11" rx="4" fill="#1b1b2f"/><path d="M48 44h4" stroke="#1b1b2f" stroke-width="3"/></g><path d="M40 58q10 8 20 0" stroke="#5a3a2c" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="34" cy="56" rx="5" ry="3" fill="#ff9e7a" opacity=".7"/><ellipse cx="66" cy="56" rx="5" ry="3" fill="#ff9e7a" opacity=".7"/></g><g class="moon"><circle cx="50" cy="54" r="30" fill="#fff6d6"/><circle cx="38" cy="68" r="4" fill="#eadfb8"/><circle cx="64" cy="66" r="3" fill="#eadfb8"/><g class="mc"><path d="M37 52q5 4 10 0M54 52q5 4 10 0" stroke="#5a5a7a" stroke-width="3" fill="none" stroke-linecap="round"/></g><g class="mo"><circle cx="42" cy="52" r="3.5" fill="#5a5a7a"/><circle cx="59" cy="52" r="3.5" fill="#5a5a7a"/></g><path d="M45 62q5 3 10 0" stroke="#5a5a7a" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M22 34Q40 6 78 30L70 36Q44 22 26 40z" fill="#3fa7d6"/><path d="M78 30q16 8 10 26" stroke="#3fa7d6" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="88" cy="58" r="6" fill="#fff"/><text x="84" y="22" font-size="13" fill="#fff" font-weight="700">z</text></g></svg></button>
+  <div id="wrap"><div class="ly" id="lf"></div><div class="ly" id="lm"></div><div class="ly" id="lg"></div><div class="ly" id="lr"></div></div><div class="snowf"></div>
+  <header class="bar">
+   <button class="ib" id="bBack" aria-label="Kartalle"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 3.5l9 8V21h-6v-6H9v6H3z" fill="#5a3a2c"/></svg></button>
+   <div class="pill wn"><div class="r1"><b id="gW">Kenttä 1</b><span class="lv" id="gLv" aria-label="Vaikeustaso"></span></div><div class="mm" id="mm"></div></div>
+   <div class="pill cnt" id="gI"><span id="gIc"></span><b>0</b></div>
+   <button class="ib bmus" aria-label="Taustamusiikki päälle tai pois"><svg viewBox="0 0 24 24"><path d="M9 17.5V5.5l10-2v12" stroke="#5a3a2c" stroke-width="2.2" fill="none" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.8" fill="#5a3a2c"/><circle cx="16.5" cy="15.5" r="2.8" fill="#5a3a2c"/><path class="off" d="M3 3l18 18" stroke="#d9443a" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+   <button class="ib" id="bSnd" aria-label="Ääniefektit päälle tai pois"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#5a3a2c"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#5a3a2c" stroke-width="2" fill="none" stroke-linecap="round"/><path class="off" d="M16 9l5 6m0-6-5 6" stroke="#5a3a2c" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  </header>
+  <div class="board" id="bd"><div class="bIn" id="bIn"><div class="pile" id="pile"></div><span class="tip">Napauta eläimiä, niin lasketaan yhdessä</span></div></div>
+ </div>
+ <div class="panel walk" id="panel">
+  <div class="tk">
+   <div class="pt"><span class="av" id="av"></span><div class="say" id="sayW"><p id="say"></p><button class="sayb" id="sayB" aria-label="Kuuntele uudestaan"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#ff7a2f"/><path d="M16 8.5a5 5 0 0 1 0 7" stroke="#ff7a2f" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></button></div></div>
+   <p class="stl" id="stl"></p>
+   <p class="eq" id="eq"></p>
+   <div class="ch" id="ch"></div>
+  </div>
+  <div class="wk">
+   <div class="pt"><span class="av"><svg viewBox="0 0 60 60"><circle cx="30" cy="35" r="20" fill="#7b5544"/><path d="M12 31C12 8 48 8 48 31z" fill="#ffc83d"/><rect x="8" y="28" width="44" height="6" rx="3" fill="#f0a81c"/><circle cx="30" cy="18" r="5" fill="#fff6c9" stroke="#e08c00" stroke-width="2.5"/><circle cx="23" cy="40" r="2.6" fill="#2a1a12"/><circle cx="37" cy="40" r="2.6" fill="#2a1a12"/><ellipse cx="30" cy="47" rx="6" ry="4.5" fill="#ff7f96"/></svg></span><div class="wkt"><b id="wkT">Matka alkaa!</b><span id="wkS">Esteitä edessä 8</span></div></div>
+   <p class="wkh">Napauta maisemaa, niin myyrä hyppää. Jalokivet ovat korkealla, ja maisemassa voi napauttaa melkein mitä vain!</p>
+   <div class="wkc"><span id="wkIc"></span><span><svg viewBox="0 0 24 24"><use href="#i-gem"/></svg><b id="wkG">0</b></span></div>
+  </div>
+ </div>
+</section>
+
+<section id="res" class="scr">
+ <h2 id="rT">Hienoa!</h2>
+ <div class="rst" id="rSt"><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg></div>
+ <div class="rfr"><span id="rFrA"></span><p id="rFrT"></p></div>
+ <p id="rTxt"></p>
+ <div class="trs" id="trs"><div class="rays"></div><div class="rsk" id="rSk"></div><div class="chb"><svg viewBox="0 0 120 104"><use href="#chest"/></svg></div></div>
+ <p id="rNew"></p>
+ <div class="rb"><button class="big alt" id="bMap">Kartalle</button><button class="big alt" id="bAgain">Uudestaan</button><button class="big play" id="bNext" hidden>Seuraava kenttä</button></div>
+</section>
+</main>
+
+<div class="intro" id="intro">
+ <div class="wipe"></div>
+ <div class="digm"><svg viewBox="0 0 60 60"><circle cx="30" cy="35" r="20" fill="#7b5544"/><path d="M12 31C12 8 48 8 48 31z" fill="#ffc83d"/><rect x="8" y="28" width="44" height="6" rx="3" fill="#f0a81c"/><circle cx="30" cy="18" r="5" fill="#fff6c9" stroke="#e08c00" stroke-width="2.5"/><circle cx="23" cy="40" r="2.6" fill="#2a1a12"/><circle cx="37" cy="40" r="2.6" fill="#2a1a12"/><ellipse cx="30" cy="47" rx="6" ry="4.5" fill="#ff7f96"/></svg></div>
+ <div class="icard" role="dialog" aria-labelledby="iW"><small id="iN">Kenttä 1</small><h2 id="iW">Niittypolku</h2><div class="ifr" id="iFr"></div><span class="inm" id="iNm"></span><p class="ibub" id="iQ"></p><p class="igoal" id="iGoal"></p><button class="big play" id="iGo">Lähdetään!</button></div>
+</div>
+<div id="fx" aria-hidden="true"></div>
+<canvas id="cf" aria-hidden="true"></canvas>
+</body>
+</html>
